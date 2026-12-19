@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-graphite: #1d1f21;
+  --color-graphite-2: #2a2d30;
+  --color-steel: #c9cdd1;
+  --color-mist: #eef0f1;
+  --color-signal: #c0141f;
+  --color-signal-dark: #9e0f19;
+  --color-ink: #1d1f21;
+  --color-mute: #62676c;
+  --color-line: #dcdfe2;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  --ease-lift: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.lenis,
+html.lenis body {
+  height: auto;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Wide cut of Archivo for headings: engineered, not decorative. */
+.wide {
+  font-family: var(--font-archivo);
+  font-stretch: 118%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brushed stainless: fine vertical grain over a soft sheen. */
+.brushed {
+  background-color: #cfd3d7;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 5px),
+    linear-gradient(100deg, #b9bec3 0%, #e4e7ea 38%, #c3c8cc 62%, #dfe2e5 100%);
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
 }
