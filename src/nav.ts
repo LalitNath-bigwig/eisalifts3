@@ -45,5 +45,17 @@ export const liftMenu: LiftGroup[] = [
   },
 ];
 
+/** Technologies, from the sitemap. Until each page exists it links to the homepage's engineering section. */
+const tech = (label: string, slug: string): Entry => ({ label, href: `/${slug}`, fallback: "/#engineering" });
+
+export const techMenu: Entry[] = [
+  tech("Buttons", "lifts-button"),
+  tech("Doors", "lifts-doors"),
+  tech("Interior", "lifts-interior"),
+  tech("Safety", "lifts-safety"),
+  tech("Lighting", "lifts-lighting"),
+  tech("Biometric Access", "lifts-lock"),
+];
+
 /** The URL to link to today. */
 export const resolve = (e: Entry) => (liveRoutes.has(e.href) || !e.fallback ? e.href : e.fallback);

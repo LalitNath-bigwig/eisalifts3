@@ -5,20 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { contact, services } from "@/content";
-import { type LiftGroup, liftMenu, resolve } from "@/nav";
+import { contact } from "@/content";
+import { type LiftGroup, liftMenu, resolve, techMenu } from "@/nav";
 
 type Link = { href: string; label: string; items?: { href: string; label: string }[]; groups?: LiftGroup[] };
 
 const links: Link[] = [
   { href: "/lifts", label: "Lifts", groups: liftMenu },
-  {
-    href: "/#enquiry",
-    label: "Services",
-    items: [...services.map((s) => ({ href: "/#enquiry", label: s.title })), { href: "/#survey", label: "Live camera survey" }],
-  },
+  { href: "/#engineering", label: "Technology", items: techMenu.map((t) => ({ href: resolve(t), label: t.label })) },
   { href: "/#standards", label: "About" },
-  { href: "/#engineering", label: "Technology" },
   { href: "#enquiry", label: "Contact" },
 ];
 

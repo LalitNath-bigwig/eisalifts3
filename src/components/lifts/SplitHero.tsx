@@ -12,7 +12,7 @@ type Crumb = { label: string; href?: string };
 type Cta = { label: string; href: string; primary?: boolean };
 
 /**
- * Split hero for lift pages: headline on graphite, and a lift photo on the
+ * Split hero for lift pages: headline on a light mist ground, and a lift photo on the
  * right whose brushed-steel doors slide open once on load.
  */
 export default function SplitHero({
@@ -36,7 +36,7 @@ export default function SplitHero({
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "10%"]);
 
   return (
-    <section id="top" ref={ref} className="relative overflow-hidden bg-graphite text-white">
+    <section id="top" ref={ref} className="relative overflow-hidden border-b border-line bg-mist text-ink">
       <div className="mx-auto grid min-h-[100svh] max-w-[1440px] gap-12 px-5 pb-14 pt-28 sm:px-10 sm:pb-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:pt-28">
         <div className="flex flex-col justify-center lg:col-span-7">
           <motion.nav
@@ -45,14 +45,14 @@ export default function SplitHero({
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
           >
-            <ol className="flex flex-wrap items-center gap-2 text-[14px] text-white/55">
+            <ol className="flex flex-wrap items-center gap-2 text-[14px] text-mute">
               {crumbs.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden>/</span>}
                   {c.href ? (
-                    <Link href={c.href} className="hover:text-white">{c.label}</Link>
+                    <Link href={c.href} className="transition-colors hover:text-ink">{c.label}</Link>
                   ) : (
-                    <span aria-current="page" className="text-white">{c.label}</span>
+                    <span aria-current="page" className="text-ink">{c.label}</span>
                   )}
                 </li>
               ))}
@@ -73,7 +73,7 @@ export default function SplitHero({
             transition={{ duration: 1.1, ease, delay: 0.85 }}
           >
             {paragraphs.map((p, i) => (
-              <p key={i} className={`${i === 0 ? "mt-6" : "mt-3"} max-w-[62ch] text-[17px] leading-relaxed text-white/75`}>
+              <p key={i} className={`${i === 0 ? "mt-6" : "mt-3"} max-w-[62ch] text-[17px] leading-relaxed text-mute`}>
                 {p}
               </p>
             ))}
@@ -85,7 +85,7 @@ export default function SplitHero({
                   className={
                     c.primary
                       ? "rounded-full bg-signal px-8 py-4 text-[15px] font-medium text-white transition-colors hover:bg-signal-dark"
-                      : "rounded-full border border-white/35 px-8 py-4 text-[15px] font-medium text-white transition-colors hover:border-white"
+                      : "rounded-full border border-ink/20 bg-white px-8 py-4 text-[15px] font-medium text-ink transition-colors hover:border-ink"
                   }
                 >
                   {c.label}
@@ -95,7 +95,7 @@ export default function SplitHero({
           </motion.div>
         </div>
 
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-graphite-2 sm:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:h-[min(66svh,560px)]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-steel sm:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:h-[min(66svh,560px)]">
           <motion.div className="absolute inset-0" style={{ y }}>
             <Image
               src={image.src}
