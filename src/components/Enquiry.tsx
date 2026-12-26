@@ -7,7 +7,7 @@ import { Reveal } from "./Reveal";
 const field =
   "w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-mute/60 transition-colors focus:border-ink focus:outline-none";
 
-export default function Enquiry() {
+export default function Enquiry({ defaultType = "" }: { defaultType?: string } = {}) {
   const [sent, setSent] = useState(false);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -61,7 +61,7 @@ export default function Enquiry() {
             </label>
             <label className="flex flex-col gap-2 sm:col-span-2">
               <span className="text-[14px] text-mute">Type of lift</span>
-              <select name="type" defaultValue="" className={field}>
+              <select name="type" defaultValue={defaultType} className={field}>
                 <option value="" disabled>Choose one</option>
                 {products.map((p) => (
                   <option key={p.slug}>{p.name}</option>

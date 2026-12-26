@@ -28,7 +28,7 @@ export default function Footer() {
           <ul className="mt-3 grid grid-cols-1 gap-1.5 text-[15px] text-white/80 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             {products.map((p) => (
               <li key={p.slug}>
-                <a href={`#lift-${p.slug}`} className="hover:text-white">{p.name}</a>
+                <a href={p.slug === "home" ? "/residential-lifts" : `/lifts#lift-${p.slug}`} className="hover:text-white">{p.slug === "home" ? "Residential lifts" : p.name}</a>
               </li>
             ))}
           </ul>
@@ -39,7 +39,7 @@ export default function Footer() {
         <Image src="/logo-red.png" alt="EISA Lifts" width={900} height={182} className="h-auto w-full" />
       </div>
       <p className="mx-auto max-w-[1440px] px-5 py-8 text-[13px] text-white/40 sm:px-10">
-        © 2026 EISA Lifts Pvt. Ltd. All rights reserved. Photography from Unsplash.
+        © 2026 EISA Lifts Pvt. Ltd. All rights reserved. Photography from Unsplash and Pexels.
       </p>
     </footer>
   );
